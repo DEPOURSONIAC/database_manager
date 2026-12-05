@@ -31,7 +31,7 @@ function allRoutes(): array
             ]
         ],
 
-        // Databases exploration, we can see their name and the number of DB
+        // Databases list
         'databases' => [
             'GET' => [
                 'function' => 'showDatabases',
@@ -61,22 +61,13 @@ function allRoutes(): array
                 'function' => 'showImport',
                 'params' => []
             ],
-
             'POST' => [
                 'function' => 'importDatabase',
                 'params' => []
             ]
         ],
 
-        // Add an existing database
-        'addDatabase' => [
-            'POST' => [
-                'function' => 'addDatabase',
-                'params' => ['path']
-            ]
-        ],
-
-        // Delete a database
+        // Database deletion
         'deleteDatabase' => [
             'POST' => [
                 'function' => 'deleteDatabase',
