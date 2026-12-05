@@ -1,240 +1,349 @@
-<main class="container-fluid py-4">
+<main class="container py-4 py-lg-5">
 
-    <!-- Fil d'Ariane -->
+    <!-- Breadcrumb -->
     <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
+        <ol class="breadcrumb small mb-0">
+
             <li class="breadcrumb-item">
-                <a href="<?= BASE_URL ?>?action=home" class="text-decoration-none">
+                <a href="<?= BASE_URL ?>?action=home" class="text-decoration-none text-muted">
                     Accueil
                 </a>
             </li>
+
             <li class="breadcrumb-item">
-                <a href="<?= BASE_URL ?>?action=databases" class="text-decoration-none">
-                    Mes bases de données
+                <a href="<?= BASE_URL ?>?action=databases" class="text-decoration-none text-muted">
+                    Bases de données
                 </a>
             </li>
+
             <li class="breadcrumb-item">
-                <a href="<?= BASE_URL ?>?action=database&id=<?= $id ?>" class="text-decoration-none">
+                <a href="<?= BASE_URL ?>?action=database&id=<?= (int) $id ?>" class="text-decoration-none text-muted">
                     <?= htmlspecialchars($database_name ?? '', ENT_QUOTES, 'UTF-8') ?>
                 </a>
             </li>
+
             <li class="breadcrumb-item active" aria-current="page">
                 <?= htmlspecialchars($table_name, ENT_QUOTES, 'UTF-8') ?>
             </li>
+
         </ol>
     </nav>
 
-    <!-- En-tête -->
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-        <div>
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <div class="rounded-3 bg-primary bg-opacity-10 p-2">
-                    <i class="bi bi-table text-primary fs-4"></i>
+
+    <!-- Header -->
+    <header class="mb-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3">
+
+            <div>
+
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="text-muted small">TABLE SQLITE</span>
+                    <span class="small text-success">Lecture seule</span>
                 </div>
-                <span class="badge rounded-pill text-bg-success">
-                    <i class="bi bi-eye me-1"></i>
-                    Lecture seule
-                </span>
-            </div>
 
-            <h1 class="h3 fw-bold mb-1">
-                <?= htmlspecialchars($table_name, ENT_QUOTES, 'UTF-8') ?>
-            </h1>
+                <h1 class="h3 fw-semibold mb-1">
+                    <?= htmlspecialchars($table_name, ENT_QUOTES, 'UTF-8') ?>
+                </h1>
 
-            <p class="text-muted mb-0">
-                Consultez les colonnes et les enregistrements de cette table.
-            </p>
-        </div>
-
-        <a href="<?= BASE_URL ?>?action=database&id=<?= $id ?>"
-           class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-2"></i>
-            Retour à la base
-        </a>
-    </div>
-
-    <!-- Statistiques -->
-    <div class="row g-3 mb-4">
-
-        <div class="col-12 col-md-6 col-xl-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="rounded-3 bg-primary bg-opacity-10 p-3">
-                        <i class="bi bi-list-columns fs-3 text-primary"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-1">Colonnes</p>
-                        <h2 class="h3 fw-bold mb-0"><?= count($columns) ?></h2>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-xl-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="rounded-3 bg-success bg-opacity-10 p-3">
-                        <i class="bi bi-card-list fs-3 text-success"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-1">Enregistrements</p>
-                        <h2 class="h3 fw-bold mb-0">
-                            <?= number_format($rowCount, 0, ',', ' ') ?>
-                        </h2>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-md-6 col-xl-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="rounded-3 bg-info bg-opacity-10 p-3">
-                        <i class="bi bi-database fs-3 text-info"></i>
-                    </div>
-                    <div>
-                        <p class="text-muted small mb-1">Base de données</p>
-                        <h2 class="h5 fw-bold mb-0">
-                            <?= htmlspecialchars($database_name ?? '', ENT_QUOTES, 'UTF-8') ?>
-                        </h2>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Structure de la table -->
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-header bg-white border-0 px-4 pt-4">
-            <h2 class="h5 fw-bold mb-1">
-                <i class="bi bi-diagram-3 text-primary me-2"></i>
-                Structure de la table
-            </h2>
-            <p class="text-muted small mb-0">
-                Liste des colonnes et de leurs propriétés.
-            </p>
-        </div>
-
-        <div class="card-body p-4">
-            <?php if (empty($columns)): ?>
                 <p class="text-muted mb-0">
+                    Structure et contenu de la table.
+                </p>
+
+            </div>
+
+            <a href="<?= BASE_URL ?>?action=database&id=<?= (int) $id ?>" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>
+                Retour à la base
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Summary -->
+    <section class="border rounded-3 mb-4">
+
+        <div class="row g-0">
+
+            <!-- Columns -->
+            <div class="col-6 col-md-4 p-3 border-end">
+                <div class="text-muted small mb-1">
+                    Colonnes
+                </div>
+
+                <div class="fs-4 fw-semibold">
+                    <?= count($columns) ?>
+                </div>
+            </div>
+
+
+            <!-- Records -->
+            <div class="col-6 col-md-4 p-3 border-end">
+                <div class="text-muted small mb-1">
+                    Enregistrements
+                </div>
+
+                <div class="fs-4 fw-semibold">
+                    <?= number_format($rowCount, 0, ',', ' ') ?>
+                </div>
+            </div>
+
+
+            <!-- Database -->
+            <div class="col-12 col-md-4 p-3">
+                <div class="text-muted small mb-1">
+                    Base de données
+                </div>
+
+                <div class="fw-semibold text-truncate">
+                    <?= htmlspecialchars($database_name ?? '', ENT_QUOTES, 'UTF-8') ?>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Table structure -->
+    <section class="mb-5">
+
+        <div class="mb-3">
+            <h2 class="h5 fw-semibold mb-1">
+                Structure
+            </h2>
+
+            <p class="text-muted small mb-0">
+                Colonnes et propriétés de la table.
+            </p>
+        </div>
+
+
+        <div class="border rounded-3">
+
+            <?php if (empty($columns)): ?>
+
+                <p class="text-muted small px-3 py-4 mb-0">
                     Aucune colonne trouvée.
                 </p>
+
             <?php else: ?>
+
                 <div class="table-responsive">
+
                     <table class="table table-hover align-middle mb-0">
+
                         <thead class="table-light">
                             <tr>
-                                <th>Nom</th>
-                                <th>Type</th>
-                                <th>Null autorisé</th>
-                                <th>Clé primaire</th>
+                                <th class="ps-3 text-muted small fw-medium">
+                                    Nom
+                                </th>
+
+                                <th class="text-muted small fw-medium">
+                                    Type
+                                </th>
+
+                                <th class="text-muted small fw-medium">
+                                    NULL autorisé
+                                </th>
+
+                                <th class="text-muted small fw-medium">
+                                    Clé primaire
+                                </th>
                             </tr>
                         </thead>
+
+
                         <tbody>
+
                             <?php foreach ($columns as $column): ?>
+
                                 <tr>
-                                    <td class="fw-semibold">
+
+                                    <td class="ps-3 fw-medium">
                                         <?= htmlspecialchars($column['name'], ENT_QUOTES, 'UTF-8') ?>
                                     </td>
+
+
                                     <td>
-                                        <span class="badge text-bg-light">
+                                        <code class="text-body">
                                             <?= htmlspecialchars($column['type'] ?: 'Aucun', ENT_QUOTES, 'UTF-8') ?>
-                                        </span>
+                                        </code>
                                     </td>
+
+
                                     <td>
-                                        <?= !empty($column['notnull']) ? 'Non' : 'Oui' ?>
+                                        <?php if (!empty($column['notnull'])): ?>
+                                            <span class="text-muted">Non</span>
+                                        <?php else: ?>
+                                            <span class="text-muted">Oui</span>
+                                        <?php endif; ?>
                                     </td>
+
+
                                     <td>
                                         <?php if (!empty($column['pk'])): ?>
-                                            <span class="badge text-bg-warning">
-                                                <i class="bi bi-key-fill me-1"></i>
+                                            <span class="text-primary fw-medium">
                                                 Oui
                                             </span>
                                         <?php else: ?>
                                             <span class="text-muted">Non</span>
                                         <?php endif; ?>
                                     </td>
+
                                 </tr>
+
                             <?php endforeach; ?>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             <?php endif; ?>
+
         </div>
-    </div>
 
-    <!-- Données de la table -->
-    <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white border-0 px-4 pt-4">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
-                <div>
-                    <h2 class="h5 fw-bold mb-1">
-                        <i class="bi bi-table text-primary me-2"></i>
-                        Enregistrements
-                    </h2>
-                    <p class="text-muted small mb-0">
-                        Contenu de la table <?= htmlspecialchars($table_name, ENT_QUOTES, 'UTF-8') ?>.
-                    </p>
-                </div>
+    </section>
 
-                <span class="badge text-bg-light">
-                    <?= count($rows) ?> lignes affichées
-                </span>
+
+    <!-- Table records -->
+    <section>
+
+        <div class="d-flex flex-column flex-md-row
+                    justify-content-between align-items-md-center gap-2 mb-3">
+
+            <div>
+                <h2 class="h5 fw-semibold mb-1">
+                    Enregistrements
+                </h2>
+
+                <p class="text-muted small mb-0">
+                    Données contenues dans cette table.
+                </p>
             </div>
+
+            <span class="text-muted small">
+                <?= count($rows) ?> ligne(s) affichée(s)
+            </span>
+
         </div>
 
-        <div class="card-body p-4">
+
+        <div class="border rounded-3">
 
             <?php if (empty($rows)): ?>
-                <div class="text-center py-5">
-                    <i class="bi bi-inbox display-4 text-muted"></i>
-                    <h3 class="h6 fw-semibold mt-3">Aucun enregistrement</h3>
-                    <p class="text-muted mb-0">
+
+                <div class="px-3 py-5 text-center">
+
+                    <h3 class="h6 fw-semibold">
+                        Aucun enregistrement
+                    </h3>
+
+                    <p class="text-muted small mb-0">
                         Cette table ne contient aucune donnée.
                     </p>
+
                 </div>
+
             <?php else: ?>
 
                 <div class="table-responsive">
-                    <table class="table table-hover table-striped align-middle mb-0">
+
+                    <table class="table table-hover table-striped
+                                  align-middle mb-0">
+
                         <thead class="table-light">
+
                             <tr>
+
                                 <?php foreach (array_keys($rows[0]) as $columnName): ?>
-                                    <th class="text-nowrap">
+
+                                    <th class="text-nowrap text-muted
+                                               small fw-medium">
                                         <?= htmlspecialchars((string) $columnName, ENT_QUOTES, 'UTF-8') ?>
                                     </th>
+
                                 <?php endforeach; ?>
+
                             </tr>
+
                         </thead>
 
+
                         <tbody>
+
                             <?php foreach ($rows as $row): ?>
+
                                 <tr>
+
                                     <?php foreach ($row as $value): ?>
+
                                         <td class="text-nowrap">
+
                                             <?php if ($value === null): ?>
-                                                <span class="text-muted fst-italic">NULL</span>
+
+                                                <span class="text-muted fst-italic">
+                                                    NULL
+                                                </span>
+
                                             <?php else: ?>
+
                                                 <?= htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8') ?>
+
                                             <?php endif; ?>
+
                                         </td>
+
                                     <?php endforeach; ?>
+
                                 </tr>
+
                             <?php endforeach; ?>
+
                         </tbody>
+
                     </table>
+
                 </div>
 
-                <p class="text-muted small mt-3 mb-0">
-                    <?= count($rows) ?> enregistrement(s) affiché(s)
-                    sur <?= number_format($rowCount, 0, ',', ' ') ?>.
-                </p>
+
+                <div class="border-top px-3 py-3">
+
+                    <p class="text-muted small mb-0">
+                        <?= count($rows) ?> enregistrement(s) affiché(s)
+                        sur <?= number_format($rowCount, 0, ',', ' ') ?>.
+                    </p>
+
+                </div>
 
             <?php endif; ?>
 
         </div>
-    </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="border-top mt-5 pt-3">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-2 text-muted small">
+
+            <span>
+                <i class="bi bi-shield-lock me-1"></i>
+                Consultation en lecture seule
+            </span>
+
+            <span>
+                <?= count($columns) ?> colonne(s) ·
+                <?= number_format($rowCount, 0, ',', ' ') ?> enregistrement(s)
+            </span>
+
+        </div>
+
+    </footer>
 
 </main>

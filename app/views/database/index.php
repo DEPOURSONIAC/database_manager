@@ -1,17 +1,17 @@
-<main class="container-fluid py-4">
+<main class="container py-4 py-lg-5">
 
     <!-- Breadcrumb -->
     <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
+        <ol class="breadcrumb small mb-0">
             <li class="breadcrumb-item">
-                <a href="<?= BASE_URL ?>?action=home" class="text-decoration-none">
+                <a href="<?= BASE_URL ?>?action=home" class="text-decoration-none text-muted">
                     Accueil
                 </a>
             </li>
 
             <li class="breadcrumb-item">
-                <a href="<?= BASE_URL ?>?action=databases" class="text-decoration-none">
-                    Mes bases de données
+                <a href="<?= BASE_URL ?>?action=databases" class="text-decoration-none text-muted">
+                    Bases de données
                 </a>
             </li>
 
@@ -22,373 +22,288 @@
     </nav>
 
 
-    <!-- Page heading -->
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <!-- Header -->
+    <header class="mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start gap-3">
 
-        <div>
-            <div class="d-flex align-items-center gap-2 mb-2">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-2">
 
-                <div class="rounded-3 bg-primary bg-opacity-10 p-2">
-                    <i class="bi bi-database text-primary fs-4"></i>
+                    <span class="text-muted small">BASE DE DONNÉES</span>
+
+                    <?php if ($available): ?>
+                        <span class="small text-success">Disponible</span>
+                    <?php else: ?>
+                        <span class="small text-danger">Indisponible</span>
+                    <?php endif; ?>
+
                 </div>
 
-                <?php if ($available): ?>
-                    <span class="badge rounded-pill text-bg-success">
-                        <i class="bi bi-check-circle me-1"></i>
-                        Disponible
-                    </span>
-                <?php else: ?>
-                    <span class="badge rounded-pill text-bg-danger">
-                        <i class="bi bi-x-circle me-1"></i>
-                        Indisponible
-                    </span>
-                <?php endif; ?>
+                <h1 class="h3 fw-semibold mb-1">
+                    <?= htmlspecialchars($database_name, ENT_QUOTES, 'UTF-8') ?>
+                </h1>
 
+                <p class="text-muted mb-0">
+                    Exploration des tables et des vues SQLite.
+                </p>
             </div>
 
-            <h1 class="h3 fw-bold mb-1">
-                <?= htmlspecialchars($database_name, ENT_QUOTES, 'UTF-8') ?>
-            </h1>
+            <a href="<?= BASE_URL ?>?action=databases" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>
+                Retour
+            </a>
 
-            <p class="text-muted mb-0">
-                Explorez les tables et les vues de cette base de données SQLite.
+        </div>
+    </header>
+
+
+    <!-- Summary -->
+    <section class="border rounded-3 mb-4">
+        <div class="row g-0">
+
+            <!-- Tables -->
+            <div class="col-6 col-md-4 p-3 border-end">
+                <div class="text-muted small mb-1">Tables</div>
+                <div class="fs-4 fw-semibold">
+                    <?= $tableCount ?>
+                </div>
+            </div>
+
+            <!-- Views -->
+            <div class="col-6 col-md-4 p-3 border-end">
+                <div class="text-muted small mb-1">Vues</div>
+                <div class="fs-4 fw-semibold">
+                    <?= $viewCount ?>
+                </div>
+            </div>
+
+            <!-- Format -->
+            <div class="col-12 col-md-4 p-3">
+                <div class="text-muted small mb-1">Format</div>
+                <div class="fs-6 fw-semibold">SQLite</div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Database objects -->
+    <section>
+
+        <div class="mb-3">
+            <h2 class="h5 fw-semibold mb-1">
+                Objets de la base
+            </h2>
+
+            <p class="text-muted small mb-0">
+                Sélectionnez une table ou une vue pour consulter ses données.
             </p>
         </div>
 
-        <a href="<?= BASE_URL ?>?action=databases"
-           class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-2"></i>
-            Retour aux bases
-        </a>
-
-    </div>
-
-
-    <!-- Database information -->
-    <div class="row g-3 mb-4">
 
         <!-- Tables -->
-        <div class="col-12 col-md-6 col-xl-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
+        <div class="border rounded-3 mb-4">
 
-                    <div class="rounded-3 bg-primary bg-opacity-10 p-3">
-                        <i class="bi bi-table fs-3 text-primary"></i>
-                    </div>
+            <div class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom">
 
-                    <div>
-                        <p class="text-muted small mb-1">Tables</p>
-                        <h2 class="h3 fw-bold mb-0">
-                            <?= $tableCount ?>
-                        </h2>
-                    </div>
+                <h3 class="h6 fw-semibold mb-0">
+                    Tables
+                </h3>
+
+                <span class="text-muted small">
+                    <?= $tableCount ?> résultat(s)
+                </span>
+
+            </div>
+
+
+            <?php if ($tableCount > 0): ?>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3 fw-medium text-muted small">
+                                    Nom
+                                </th>
+
+                                <th class="text-muted fw-medium small">
+                                    Type
+                                </th>
+
+                                <th class="text-end pe-3"></th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody>
+
+                            <?php foreach ($tables as $table): ?>
+
+                                <tr>
+                                    <td class="ps-3">
+
+                                        <a href="<?= BASE_URL ?>?action=table&id=<?= (int) $id ?>&table=<?= urlencode($table['name']) ?>" class="text-decoration-none text-body fw-medium">
+
+                                            <i class="bi bi-table text-muted me-2"></i>
+
+                                            <?= htmlspecialchars($table['name'], ENT_QUOTES, 'UTF-8') ?>
+
+                                        </a>
+
+                                    </td>
+
+
+                                    <td>
+                                        <span class="text-muted small">
+                                            Table
+                                        </span>
+                                    </td>
+
+
+                                    <td class="text-end pe-3">
+
+                                        <a href="<?= BASE_URL ?>?action=table&id=<?= (int) $id ?>&table=<?= urlencode($table['name']) ?>" class="text-muted" aria-label="Consulter <?= htmlspecialchars($table['name'], ENT_QUOTES, 'UTF-8') ?>">
+
+                                            <i class="bi bi-arrow-up-right"></i>
+
+                                        </a>
+
+                                    </td>
+                                </tr>
+
+                            <?php endforeach; ?>
+
+                        </tbody>
+
+                    </table>
 
                 </div>
-            </div>
+
+            <?php else: ?>
+
+                <p class="text-muted small px-3 py-4 mb-0">
+                    Aucune table dans cette base de données.
+                </p>
+
+            <?php endif; ?>
+
         </div>
+
 
 
         <!-- Views -->
-        <div class="col-12 col-md-6 col-xl-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
+        <div class="border rounded-3">
 
-                    <div class="rounded-3 bg-info bg-opacity-10 p-3">
-                        <i class="bi bi-eye fs-3 text-info"></i>
-                    </div>
+            <div class="d-flex justify-content-between align-items-center px-3 py-3 border-bottom">
 
-                    <div>
-                        <p class="text-muted small mb-1">Vues</p>
-                        <h2 class="h3 fw-bold mb-0">
-                            <?= $viewCount ?>
-                        </h2>
-                    </div>
+                <h3 class="h6 fw-semibold mb-0">
+                    Vues
+                </h3>
 
-                </div>
+                <span class="text-muted small">
+                    <?= $viewCount ?> résultat(s)
+                </span>
+
             </div>
-        </div>
 
 
-        <!-- Access mode -->
-        <div class="col-12 col-md-6 col-xl-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body d-flex align-items-center gap-3">
+            <?php if ($viewCount > 0): ?>
 
-                    <div class="rounded-3 bg-success bg-opacity-10 p-3">
-                        <i class="bi bi-shield-check fs-3 text-success"></i>
-                    </div>
+                <div class="table-responsive">
 
-                    <div>
-                        <p class="text-muted small mb-1">Mode d'accès</p>
-                        <h2 class="h5 fw-bold mb-0">Lecture seule</h2>
-                    </div>
+                    <table class="table table-hover align-middle mb-0">
 
-                </div>
-            </div>
-        </div>
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3 fw-medium text-muted small">
+                                    Nom
+                                </th>
 
-    </div>
+                                <th class="text-muted fw-medium small">
+                                    Type
+                                </th>
 
-
-    <!-- Database details -->
-    <div class="row g-4">
-
-        <!-- Tables and views -->
-        <div class="col-12 col-lg-8">
-
-            <div class="card border-0 shadow-sm h-100">
-
-                <div class="card-header bg-white border-0 px-4 pt-4">
-
-                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-
-                        <div>
-                            <h2 class="h5 fw-bold mb-1">
-                                Objets de la base de données
-                            </h2>
-
-                            <p class="text-muted small mb-0">
-                                Sélectionnez une table ou une vue pour consulter son contenu.
-                            </p>
-                        </div>
-
-                        <span class="badge text-bg-light">
-                            <?= $tableCount + $viewCount ?> objets
-                        </span>
-
-                    </div>
-
-                </div>
+                                <th class="text-end pe-3"></th>
+                            </tr>
+                        </thead>
 
 
-                <div class="card-body px-4">
+                        <tbody>
 
-                    <!-- Tables -->
-                    <div class="d-flex align-items-center justify-content-between mb-3">
+                            <?php foreach ($views as $view): ?>
 
-                        <h3 class="h6 fw-bold mb-0">
-                            <i class="bi bi-table text-primary me-2"></i>
-                            Tables
-                        </h3>
+                                <tr>
+                                    <td class="ps-3">
 
-                        <span class="badge bg-primary bg-opacity-10 text-primary">
-                            <?= $tableCount ?> tables
-                        </span>
+                                        <a href="<?= BASE_URL ?>?action=table&id=<?= (int) $id ?>&table=<?= urlencode($view['name']) ?>" class="text-decoration-none text-body fw-medium">
 
-                    </div>
+                                            <i class="bi bi-eye text-muted me-2"></i>
 
-
-                    <div class="list-group list-group-flush mb-4">
-
-                        <?php foreach ($tables as $table): ?>
-
-                            <a href="<?= BASE_URL ?>?action=table&id=<?= $id ?>&table=<?= urlencode($table['name']) ?>" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 object-item">
-
-                                <div class="d-flex align-items-center gap-3">
-
-                                    <div class="rounded-3 bg-primary bg-opacity-10 p-2">
-                                        <i class="bi bi-table text-primary"></i>
-                                    </div>
-
-                                    <div>
-                                        <span class="fw-semibold">
-                                            <?= htmlspecialchars($table['name'], ENT_QUOTES, 'UTF-8') ?>
-                                        </span>
-
-                                        <div class="small text-muted">
-                                            Table SQLite
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <i class="bi bi-chevron-right text-muted"></i>
-
-                            </a>
-
-                        <?php endforeach; ?>
-
-
-                        <?php if ($tableCount === 0): ?>
-
-                            <p class="text-muted small">
-                                Aucune table disponible dans cette base de données.
-                            </p>
-
-                        <?php endif; ?>
-
-                    </div>
-
-
-                    <!-- Views -->
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-
-                        <h3 class="h6 fw-bold mb-0">
-                            <i class="bi bi-eye text-info me-2"></i>
-                            Vues
-                        </h3>
-
-                        <span class="badge bg-info bg-opacity-10 text-info">
-                            <?= $viewCount ?> vues
-                        </span>
-
-                    </div>
-
-
-                    <div class="list-group list-group-flush">
-
-                        <?php foreach ($views as $view): ?>
-
-                            <a href="<?= BASE_URL ?>?action=table&id=<?= $id ?>&table=<?= urlencode($view['name']) ?>" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3 object-item">
-
-                                <div class="d-flex align-items-center gap-3">
-
-                                    <div class="rounded-3 bg-info bg-opacity-10 p-2">
-                                        <i class="bi bi-eye text-info"></i>
-                                    </div>
-
-                                    <div>
-                                        <span class="fw-semibold">
                                             <?= htmlspecialchars($view['name'], ENT_QUOTES, 'UTF-8') ?>
+
+                                        </a>
+
+                                    </td>
+
+
+                                    <td>
+                                        <span class="text-muted small">
+                                            Vue
                                         </span>
-
-                                        <div class="small text-muted">
-                                            Vue SQLite
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <i class="bi bi-chevron-right text-muted"></i>
-
-                            </a>
-
-                        <?php endforeach; ?>
+                                    </td>
 
 
-                        <?php if ($viewCount === 0): ?>
+                                    <td class="text-end pe-3">
 
-                            <p class="text-muted small">
-                                Aucune vue disponible dans cette base de données.
-                            </p>
+                                        <a href="<?= BASE_URL ?>?action=table&id=<?= (int) $id ?>&table=<?= urlencode($view['name']) ?>" class="text-muted" aria-label="Consulter <?= htmlspecialchars($view['name'], ENT_QUOTES, 'UTF-8') ?>">
 
-                        <?php endif; ?>
+                                            <i class="bi bi-arrow-up-right"></i>
 
-                    </div>
+                                        </a>
+
+                                    </td>
+                                </tr>
+
+                            <?php endforeach; ?>
+
+                        </tbody>
+
+                    </table>
 
                 </div>
 
-            </div>
+            <?php else: ?>
+
+                <p class="text-muted small px-3 py-4 mb-0">
+                    Aucune vue dans cette base de données.
+                </p>
+
+            <?php endif; ?>
 
         </div>
 
-
-        <!-- Sidebar information -->
-        <div class="col-12 col-lg-4">
-
-            <!-- Database information -->
-            <div class="card border-0 shadow-sm mb-4">
-
-                <div class="card-header bg-white border-0 px-4 pt-4">
-                    <h2 class="h5 fw-bold mb-0">
-                        <i class="bi bi-info-circle text-primary me-2"></i>
-                        Informations
-                    </h2>
-                </div>
-
-                <div class="card-body px-4">
-
-                    <div class="d-flex justify-content-between py-3 border-bottom">
-                        <span class="text-muted">Nom</span>
-                        <span class="fw-semibold">
-                            <?= htmlspecialchars($database_name, ENT_QUOTES, 'UTF-8') ?>
-                        </span>
-                    </div>
-
-                    <div class="d-flex justify-content-between py-3 border-bottom">
-                        <span class="text-muted">Identifiant</span>
-                        <span class="fw-semibold">
-                            #<?= $id ?>
-                        </span>
-                    </div>
-
-                    <div class="d-flex justify-content-between py-3 border-bottom">
-                        <span class="text-muted">Format</span>
-                        <span class="fw-semibold">SQLite</span>
-                    </div>
-
-                    <div class="d-flex justify-content-between py-3 border-bottom">
-                        <span class="text-muted">Fichier</span>
-                        <span class="fw-semibold">
-                            <?= htmlspecialchars($database_name . '.db', ENT_QUOTES, 'UTF-8') ?>
-                        </span>
-                    </div>
-
-                    <div class="d-flex justify-content-between py-3">
-                        <span class="text-muted">Répertoire</span>
-                        <span class="fw-semibold">
-                            <?= htmlspecialchars($database_name . '/', ENT_QUOTES, 'UTF-8') ?>
-                        </span>
-                    </div>
-
-                </div>
-
-            </div>
+    </section>
 
 
-            <!-- Security information -->
-            <div class="card border-0 shadow-sm">
+    <!-- Footer -->
+    <footer class="border-top mt-5 pt-3">
 
-                <div class="card-body p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-2 text-muted small">
 
-                    <div class="d-flex align-items-center gap-2 mb-3">
+            <span>
+                <i class="bi bi-shield-lock me-1"></i>
+                Accès en lecture seule
+            </span>
 
-                        <div class="rounded-3 bg-success bg-opacity-10 p-2">
-                            <i class="bi bi-shield-lock fs-4 text-success"></i>
-                        </div>
-
-                        <h2 class="h6 fw-bold mb-0">
-                            Protection des données
-                        </h2>
-
-                    </div>
-
-                    <p class="text-muted small mb-3">
-                        Cette base est ouverte en lecture seule. Les données originales ne peuvent pas être modifiées depuis Database Manager.
-                    </p>
-
-                    <div class="d-flex align-items-center gap-2 text-success small fw-semibold">
-                        <i class="bi bi-check-circle-fill"></i>
-                        Accès en lecture seule activé
-                    </div>
-
-                </div>
-
-            </div>
+            <span>
+                <?= $tableCount + $viewCount ?> objet(s) au total
+            </span>
 
         </div>
 
-    </div>
+    </footer>
 
 </main>
-
-
-<!-- Search functionality -->
-<script>
-    const searchInput = document.getElementById('objectSearch');
-    const objectItems = document.querySelectorAll('.object-item');
-
-    searchInput.addEventListener('input', function () {
-        const searchValue = this.value.toLowerCase();
-
-        objectItems.forEach(function (item) {
-            const objectName = item.textContent.toLowerCase();
-
-            if (objectName.includes(searchValue)) {
-                item.classList.remove('d-none');
-            } else {
-                item.classList.add('d-none');
-            }
-        });
-    });
-</script>
