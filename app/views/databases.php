@@ -138,11 +138,15 @@
 
                                     <?php endif; ?>
 
-                                    <form action="<?= BASE_URL ?>?action=deleteDatabase&id=<?= (int) $database['id'] ?>" method="POST" onsubmit="return confirm('Attention : cette action supprimera définitivement la base et ses fichiers associés. Continuer ?');">
+                                    <form action="<?= BASE_URL ?>?action=deleteDatabase" method="POST">
 
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <input type="hidden" name="id" value="<?= (int) $database['id'] ?>">
+
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Attention : cette action supprimera définitivement la base et ses fichiers associés. Continuer ?');">
+
                                             <i class="bi bi-trash me-1"></i>
                                             Supprimer
+
                                         </button>
 
                                     </form>
