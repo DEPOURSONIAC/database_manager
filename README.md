@@ -120,7 +120,8 @@ DatabaseManager/
 │   │
 │   └── views/
 │       ├── home.php
-│       │
+│       ├── about.php
+│       ├── databases.php
 │       ├── database/
 │       │   ├── index.php
 │       │   └── table.php
@@ -384,6 +385,38 @@ L'application sera considérée comme fonctionnelle lorsqu'elle permettra de :
 - Supprimer correctement le répertoire, ses fichiers et la référence associée.
 - Garantir qu'aucune donnée des bases explorées ne puisse être modifiée depuis l'application.
 
+## 12. Choses faites
+
+1. home 
+2. about
+3. databases
+4. database
+5. table
+6. import (statique)
+
+## 13. A faire
+
+1. import (dynamique)
+2. delete
 ---
+
+
+## 12.Donner les permissions à www-data
+
+```bash sudo setfacl -R -m u:www-data:rwx storage``
+
+Cette commande ajoute explicitement des permissions à l'utilisateur www-data sur le dossier storage et l'ensemble de son contenu.
+
+`sudo` : exécute la commande avec les privilèges administrateur.
+
+`setfacl` : permet de gérer les permissions ACL (Access Control Lists) sous Linux.
+
+`-R` : applique les permissions récursivement à tous les fichiers et sous-dossiers.
+
+`-m` : modifie les permissions existantes sans les remplacer.
+
+u:www-data:rwx : accorde à l'utilisateur www-data les droits de lecture (r), d'écriture (w) et d'exécution (x).
+
+storage : dossier sur lequel appliquer ces permissions.
 
 **Fin du cahier des charges.**
