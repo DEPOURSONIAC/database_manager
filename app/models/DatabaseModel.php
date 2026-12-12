@@ -145,7 +145,14 @@ function addDatabase(string $name): bool
  *
  * @return bool True if the database reference was deleted successfully.
  */
-function deleteDatabase(int $database_id): bool
+/**
+ * Delete a registered database.
+ *
+ * @param int $database_id Database ID.
+ *
+ * @return bool True if the database reference was deleted successfully.
+ */
+function deleteDatabaseRecord(int $database_id): bool
 {
     $db = getPDO();
     $deleted = false;
@@ -161,6 +168,36 @@ function deleteDatabase(int $database_id): bool
         }
     } catch (PDOException $e) {
         error_log(__FUNCTION__ . '(): ' . $e->getMessage());
+    }
+
+    return $deleted;
+}
+
+/**
+ * Delete the files associated with a database.
+ *
+ * @param string $name Database name.
+ *
+ * @return bool True if deletion was successful.
+ */
+function deleteDatabaseFiles(string $name): bool
+{
+    $deleted = false;
+
+    if (preg_match('/^[a-zA-Z0-9_-]+$/', $name)) {
+        $directory = STORAGE_PATH . '/databases/' . $name;
+
+        if (is_dir($directory) && !is_link($directory)) {
+            $dbFile = $directory . '/' . $name . '.db';
+            $sqlFile = $directory . '/' . $name . '.sql';
+
+            $dbDeleted = !file_exists($dbFile) || unlink($dbFile);
+            $sqlDeleted = !file_exists($sqlFile) || unlink($sqlFile);
+
+            if ($dbDeleted && $sqlDeleted) {
+                $deleted = rmdir($directory);
+            }
+        }
     }
 
     return $deleted;
