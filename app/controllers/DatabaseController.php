@@ -79,23 +79,24 @@ function showDatabase(int $id): void
  *
  * @return void
  */
+
+
 function deleteDatabase(int $id): void
 {
     $deleted = false;
-
-    // Find the database information.
     $database = getDatabaseById($id);
 
     if ($database !== null) {
-
-        // Delete the associated files.
         $filesDeleted = deleteDatabaseFiles($database['name']);
 
-        // Delete the database reference.
         if ($filesDeleted) {
             $deleted = deleteDatabaseRecord($id);
         }
     }
 
-    redirect("databases");
+    if (!$deleted) {
+        error_log('DELETE: Échec de suppression de la base ID ' . $id);
+    }
+
+    redirect('databases');
 }

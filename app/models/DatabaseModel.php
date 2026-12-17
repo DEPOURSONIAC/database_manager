@@ -180,24 +180,89 @@ function deleteDatabaseRecord(int $database_id): bool
  *
  * @return bool True if deletion was successful.
  */
+
+
+/**
+ * Delete the files associated with a database.
+ *
+ * @param string $name Database name.
+ *
+ * @return bool True if deletion was successful.
+ */
 function deleteDatabaseFiles(string $name): bool
 {
     $deleted = false;
 
+    // Validate the database name.
     if (preg_match('/^[a-zA-Z0-9_-]+$/', $name)) {
-        $directory = STORAGE_PATH . '/databases/' . $name;
 
-        if (is_dir($directory) && !is_link($directory)) {
-            $dbFile = $directory . '/' . $name . '.db';
-            $sqlFile = $directory . '/' . $name . '.sql';
+        $basePath = realpath(DATABASES_PATH);
+        $directory = DATABASES_PATH . '/' . $name;
 
-            $dbDeleted = !file_exists($dbFile) || unlink($dbFile);
-            $sqlDeleted = !file_exists($sqlFile) || unlink($sqlFile);
+        // Verify that the database directory exists and is not a symbolic link.
+        if ($basePath !== false && is_dir($directory) && !is_link($directory)) {
 
-            if ($dbDeleted && $sqlDeleted) {
-                $deleted = rmdir($directory);
+            $realDirectory = realpath($directory);
+
+            // Ensure the directory is a direct child of DATABASES_PATH.
+            if ($realDirectory !== false && dirname($realDirectory) === $basePath) {
+
+                $files = [
+                    $realDirectory . '/' . $name . '.db',
+                    $realDirectory . '/' . $name . '.sql'
+                ];
+
+                $filesDeleted = true;
+
+                // Delete the expected database files.
+                foreach ($files as $file) {
+
+                    if (is_link($file)) {
+
+                        $filesDeleted = false;
+                        error_log('DELETE: Symbolic link forbidden: ' . $file);
+
+                    } elseif (file_exists($file) && !unlink($file)) {
+
+                        $filesDeleted = false;
+                        error_log('DELETE: Unable to delete file: ' . $file);
+                    }
+                }
+
+                // Remove the directory only if all expected files were deleted.
+                if ($filesDeleted) {
+
+                    $remainingFiles = scandir($realDirectory);
+
+                    if ($remainingFiles !== false) {
+
+                        $remainingFiles = array_diff($remainingFiles, ['.', '..']);
+
+                        if (empty($remainingFiles)) {
+
+                            $deleted = rmdir($realDirectory);
+
+                            if (!$deleted) {
+                                error_log('DELETE: Unable to remove directory: ' . $realDirectory);
+                            }
+
+                        } else {
+
+                            error_log('DELETE: Remaining files: ' . implode(', ', $remainingFiles));
+                        }
+
+                    } else {
+
+                        error_log('DELETE: Unable to scan directory: ' . $realDirectory);
+                    }
+                }
             }
         }
+    }
+
+    // Log the failure if the operation was unsuccessful.
+    if (!$deleted) {
+        error_log('DELETE: Failed to delete database: ' . $name);
     }
 
     return $deleted;
