@@ -15,4 +15,4 @@ CREATE TABLE IF NOT EXISTS databases (
 -- --------------------
 
 INSERT INTO databases (name)
-VALUES ('brave_and_supply'), ('amiral_des_mers'), ('avaritia');
+VALUES ('gestionnaire_bdd'), ('brave_and_supply'), ('amiral_des_mers'),('ctf_brave_and_supply_V1'),('ctf_brave_and_supply_V2');
