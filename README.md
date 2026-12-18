@@ -393,17 +393,20 @@ L'application sera considérée comme fonctionnelle lorsqu'elle permettra de :
 4. database
 5. table
 6. import (statique)
+7. delete
 
 ## 13. A faire
 
 1. import (dynamique)
-2. delete
 ---
 
 
 ## 12.Donner les permissions à www-data
 
-```bash sudo setfacl -R -m u:www-data:rwx storage``
+```bash 
+# Pour avoir les droits de lecture et d'écriture
+sudo chmod -R a+rwx gestionnaire_bdd
+```
 
 Cette commande ajoute explicitement des permissions à l'utilisateur www-data sur le dossier storage et l'ensemble de son contenu.
 
