@@ -234,10 +234,10 @@ INSERT INTO products (id, category_id, name, description, price, stock, image, c
 
 (7, 2, 'Look femme intemporel','Pièce féminine élégante et facile à associer, idéale pour créer une tenue moderne, sobre et raffinée.',69.99, 16, 'femmes-index.jpg', '2026-05-28 12:25:52'),
 
-(8, 4, 'Pochette en lin blanc','Pochette élégante en lin blanc, légère et raffinée. L’accessoire parfait pour compléter une tenue estivale ou une cérémonie.',29.99, 25, 'Pochette-en-lin-blanc.jpg', '2026-05-28 12:25:52'),
 
 (9, 1, 'Polo bleu','Polo homme bleu en matière confortable, avec une coupe élégante et décontractée. Idéal pour un style quotidien soigné.',39.99, 30, 'polo-bleu.jpg', '2026-05-28 12:25:52'),
 
+(8, 4, 'Pochette en lin blanc','Pochette élégante en lin blanc, légère et raffinée. L’accessoire parfait pour compléter une tenue estivale ou une cérémonie.',29.99, 25, 'Pochette-en-lin-blanc.jpg', '2026-05-28 12:25:52'),
 (10, 2, 'Robe de mariage élégante en soie ivoire','Robe de mariage élégante en soie ivoire, avec une silhouette raffinée et un tombé fluide. Une pièce pensée pour les grandes occasions.',179.99, 8, 'robe-mariage-elegante-soie-ivoire.jpg', '2026-05-28 12:25:52'),
 
 (11, 2, 'Robe de mariage timide en soie ivoire','Robe de cérémonie en soie ivoire au style délicat et romantique. Sa coupe élégante apporte une allure raffinée et naturelle.',159.99, 9, 'robe-mariage-timide-soie-ivoire.jpg', '2026-05-28 12:25:52'),
@@ -370,7 +370,3 @@ INSERT INTO reviews (id, user_id, comment, created_at) VALUES
 (4, 8, 'Le costume est magnifique.', '2026-07-03 14:20:00'),
 (5, 9, 'Excellent rapport qualité/prix.', '2026-07-04 17:10:00'),
 (6, 10, 'Je recommanderai sans hésiter.', '2026-07-05 20:05:00');
-
-
-
-
