@@ -145,13 +145,6 @@ function addDatabase(string $name): bool
  *
  * @return bool True if the database reference was deleted successfully.
  */
-/**
- * Delete a registered database.
- *
- * @param int $database_id Database ID.
- *
- * @return bool True if the database reference was deleted successfully.
- */
 function deleteDatabaseRecord(int $database_id): bool
 {
     $db = getPDO();
@@ -172,14 +165,6 @@ function deleteDatabaseRecord(int $database_id): bool
 
     return $deleted;
 }
-
-/**
- * Delete the files associated with a database.
- *
- * @param string $name Database name.
- *
- * @return bool True if deletion was successful.
- */
 
 
 /**
