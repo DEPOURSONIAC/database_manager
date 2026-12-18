@@ -63,7 +63,7 @@ function allRoutes(): array
             ],
             'POST' => [
                 'function' => 'importDatabase',
-                'params' => []
+                'params' => ['database_name']
             ]
         ],
 
