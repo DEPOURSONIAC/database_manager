@@ -1,4 +1,4 @@
-# database_manager
+# Database Manager
 
 ## 1. Overview
 
