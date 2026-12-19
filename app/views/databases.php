@@ -1,6 +1,6 @@
 <main class="container py-4 py-lg-5">
 
-    <!-- En-tête -->
+    <!-- Header -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
 
         <div>
@@ -17,7 +17,7 @@
 
     </div>
 
-    <!-- Statistiques -->
+    <!-- Statistic -->
     <div class="d-flex flex-wrap gap-4 mb-4 pb-3 border-bottom">
 
         <div>
@@ -43,7 +43,7 @@
 
     </div>
 
-    <!-- Liste des bases -->
+    <!-- Databases list -->
     <div class="mb-3">
         <h2 class="h5 fw-semibold mb-1">Liste des bases de données</h2>
         <p class="text-muted small mb-0">
@@ -53,7 +53,7 @@
 
     <?php if (empty($databases)): ?>
 
-        <!-- État vide -->
+        <!-- Is empty -->
         <div class="border rounded p-4 p-md-5 text-center">
 
             <i class="bi bi-database-x fs-1 text-muted"></i>
@@ -94,7 +94,7 @@
 
                         <tr>
 
-                            <!-- Nom -->
+                            <!-- Name -->
                             <td class="ps-3">
                                 <div class="fw-semibold">
                                     <?= htmlspecialchars($database['name'], ENT_QUOTES, 'UTF-8') ?>
@@ -104,12 +104,12 @@
                                 </div>
                             </td>
 
-                            <!-- Identifiant -->
+                            <!-- Id -->
                             <td class="text-muted">
                                 #<?= (int) $database['id'] ?>
                             </td>
 
-                            <!-- Disponibilité -->
+                            <!-- Is available -->
                             <td>
                                 <?php if ($database['available']): ?>
                                     <span class="text-success">Disponible</span>

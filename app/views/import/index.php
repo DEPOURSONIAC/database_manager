@@ -1,5 +1,4 @@
-
-<div class="container-fluid py-4">
+<mainclass="container-fluid py-4">
 
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
@@ -57,7 +56,7 @@
 
                     <form action="index.php?action=import" method="POST" enctype="multipart/form-data">
 
-                        <!-- Nom de la base -->
+                        <!-- Database name -->
                         <div class="mb-4">
                             <label for="database_name" class="form-label fw-semibold">
                                 Nom de la base de données
@@ -71,7 +70,7 @@
                             </div>
                         </div>
 
-                        <!-- Aperçu -->
+                        <!-- Sum up -->
                         <div class="bg-light rounded-3 p-3 mb-4">
 
                             <div class="d-flex align-items-center gap-2 mb-3">
@@ -106,7 +105,7 @@
                             </div>
                         </div>
 
-                        <!-- Fichiers -->
+                        <!-- Files -->
                         <h3 class="h6 fw-bold mb-3">Fichiers à importer</h3>
 
                         <div class="row g-3 mb-4">
@@ -178,7 +177,7 @@
 
         </div>
     </div>
-</div>
+</main>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

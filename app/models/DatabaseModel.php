@@ -87,30 +87,6 @@ function getDatabaseByName(string $name): ?array
 
 
 /**
- * Get the total number of registered databases.
- *
- * @return int Total number of registered databases.
- */
-function getDatabaseCount(): int
-{
-    $db = getPDO();
-    $count = 0;
-
-    try {
-        $sql = "SELECT COUNT(*) FROM databases";
-
-        $stmt = $db->query($sql);
-
-        $count = (int) $stmt->fetchColumn();
-    } catch (PDOException $e) {
-        error_log(__FUNCTION__ . '(): ' . $e->getMessage());
-    }
-
-    return $count;
-}
-
-
-/**
  * Register a new database.
  *
  * @param string $name Database name.

@@ -17,10 +17,6 @@
 
 define('APP_NAME', 'Database Manager');
 
-define('APP_ENV', 'development');
-
-define('APP_DEBUG', true);
-
 // --------------------
 // PROJECT ROOT
 // --------------------
@@ -40,7 +36,7 @@ define('PUBLIC_PATH', ROOT . '/public');
 // URL
 // --------------------
 
-define('BASE_URL', 'http://localhost/site_utilitaire/gestionnaire_bdd/public/');
+define('BASE_URL', 'http://localhost/site_utilitaire/database_manager/public/');
 
 // --------------------
 // STORAGE

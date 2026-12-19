@@ -1,14 +1,14 @@
 # database_manager
 
-## 1. Présentation
+## 1. Overview
 
-Database Manager est une application web locale permettant de gérer et de consulter plusieurs bases de données SQLite depuis une interface unique.
+Database Manager is a local web application designed to manage and browse multiple SQLite databases through a single interface.
 
-L'application est développée en PHP natif procédural, avec une architecture MMVC (Model, View, Controller).
+The application is developed using native procedural PHP, following an MVC (Model, View, Controller) architecture.
 
-Elle fonctionne sous Linux avec Apache2.
+It runs on Linux with Apache2.
 
-L'objectif est de proposer une interface simple et légère permettant d'importer, de gérer et d'explorer des bases de données SQLite sans modifier leur contenu.
+The goal is to provide a simple and lightweight interface for importing, managing, and exploring SQLite databases without modifying their contents.
 
 ## 2. Technologies
 
@@ -21,89 +21,66 @@ L'objectif est de proposer une interface simple et légère permettant d'importe
 - Bootstrap 5
 - Apache2
 
-## 3. Objectifs
+## 3. Objectives
 
-- Importer des bases de données SQLite.
-- Ajouter des bases de données existantes.
-- Afficher les bases enregistrées.
-- Consulter le contenu des bases.
-- Explorer les tables et les vues.
-- Afficher les données d'une table.
-- Filtrer les données selon une colonne.
-- Trier et paginer les résultats.
-- Supprimer des bases de données.
-- Centraliser la gestion des bases depuis une page d'accueil.
+- Import SQLite databases.
+- Add existing databases.
+- Display registered databases.
+- Browse database contents.
+- Explore tables and views.
+- Display table data.
+- Filter data by column.
+- Sort and paginate results.
+- Delete databases.
+- Centralize database management from a home page.
 
-## 4. Fonctionnalités
+## 4. Features
 
-### 4.1. Accueil
+### 4.1. Home Page
 
-L'accueil constitue le point central de l'application.
+The home page serves as the central entry point of the application.
 
-Il permet de :
+It allows users to:
 
-- Afficher le nombre total de bases enregistrées.
-- Afficher la liste des bases disponibles.
-- Afficher le nom de chaque base.
-- Accéder à une base en cliquant sur son nom.
-- Importer une nouvelle base SQLite.
-- Ajouter une base existante.
-- Supprimer une base enregistrée.
-- Supprimer définitivement une base avec confirmation.
+- Present the project.
 
-### 4.2. Exploration d'une base
+### 4.2. Database Explorer
 
-Chaque base dispose d'une page dédiée.
+Each database has its own dedicated page.
 
-Cette page permet de :
+This page allows users to:
 
-- Afficher le nom de la base sélectionnée.
-- Afficher la liste des tables et des vues.
-- Sélectionner une table à consulter.
-- Accéder aux informations générales de la base.
+- Display the name of the selected database.
+- Display the list of tables and views.
+- Select a table to browse.
+- Access general database information.
 
-### 4.3. Consultation des données
+### 4.3. Data Browsing
 
-La consultation permet de sélectionner une table et de choisir le mode d'affichage.
+The data browsing feature allows users to select a table.
 
-Deux modes sont disponibles :
+**Full Data Display**
 
-**1. Affichage complet**
+- Display all data contained in a table.
+- View results in an HTML table.
 
-- Afficher toutes les données d'une table.
-- Consulter les résultats sous forme de tableau HTML.
+All database browsing operations are performed in read-only mode.
 
-**2. Filtrage des données**
+## 5. Constraints
 
-- Sélectionner une colonne.
-- Saisir une valeur à rechercher.
-- Afficher les enregistrements correspondant au filtre.
+- SQLite only.
+- Local application.
+- Native procedural PHP, without classes.
+- MVC architecture.
+- Read-only access to browsed databases.
+- No SQL editor.
+- No data modification.
+- No table creation or modification.
+- File imports and deletions must only be performed through the designated application features.
+- Store each database in its own dedicated directory.
+- Protect internal files against direct HTTP access.
 
-Les résultats disposent également des fonctionnalités suivantes :
-
-- Pagination.
-- Tri des colonnes.
-- Affichage des données.
-- Gestion des résultats vides.
-
-Toutes les opérations de consultation sont effectuées en lecture seule.
-
-## 5. Contraintes
-
-- SQLite uniquement.
-- Application locale.
-- PHP natif procédural, sans classes.
-- Architecture MMVC.
-- Interface claire (Light UI).
-- Consultation des bases en lecture seule.
-- Aucun éditeur SQL.
-- Aucune modification des données.
-- Aucune création ou modification de tables.
-- Importation et suppression des fichiers uniquement via les fonctionnalités prévues.
-- Stockage des bases dans des répertoires individuels.
-- Protection des fichiers internes contre les accès HTTP directs.
-
-## 6. Architecture du projet
+## 6. Project Architecture
 
 ```text
 DatabaseManager/
@@ -112,7 +89,8 @@ DatabaseManager/
 │   ├── controllers/
 │   │   ├── HomeController.php
 │   │   ├── DatabaseController.php
-│   │   └── ImportController.php
+│   │   ├── ImportController.php
+│   │   └── TableController.php
 │   │
 │   ├── models/
 │   │   ├── DatabaseModel.php
@@ -125,10 +103,8 @@ DatabaseManager/
 │       ├── database/
 │       │   ├── index.php
 │       │   └── table.php
-│       │
-│       └── errors/
-│           ├── 404.php
-│           └── 500.php
+│       └── import/
+│           └── index.php
 │
 ├── config/
 │   ├── .htaccess
@@ -145,8 +121,7 @@ DatabaseManager/
 │
 ├── includes/
 │   ├── header.php
-│   ├── footer.php
-│   └── sidebar.php
+│   └── footer.php
 │
 ├── public/
 │   ├── index.php
@@ -159,8 +134,7 @@ DatabaseManager/
 │       │   └── database.css
 │       │
 │       ├── js/
-│       │   ├── app.js
-│       │   └── database.js
+│       │   └── main.js
 │       │
 │       └── images/
 │           └── logo.png
@@ -170,64 +144,44 @@ DatabaseManager/
 │   │   ├── ecommerce/
 │   │   │   ├── ecommerce.db
 │   │   │   └── ecommerce.sql
-│   │   │
-│   │   ├── blog/
-│   │   │   ├── blog.db
-│   │   │   └── blog.sql
-│   │   │
-│   │   └── inventory/
-│   │       ├── inventory.db
-│   │       └── inventory.sql
-│   │
-│   ├── uploads/
-│   │   └── temporary/
-│   │
-│   └── logs/
-│       ├── error.log
-│       └── success.log
 │
-├── tests/
-│   ├── models/
 │
 └── README.md
 ```
 
-## 7. Rôle des dossiers
+## 7. Directory Responsibilities
 
-| Dossier | Rôle |
+| Directory | Purpose |
 |---|---|
-| app/controllers | Gestion des requêtes HTTP et coordination des traitements |
-| app/models | Accès aux bases SQLite et récupération des données |
-| app/views | Interfaces HTML/PHP |
-| config | Configuration et base SQLite interne |
-| core | Initialisation, routage, fonctions communes et sécurité |
-| includes | Éléments d'interface partagés |
-| public | Point d'entrée de l'application et ressources publiques |
-| storage/databases | Stockage des bases SQLite importées |
-| storage/uploads | Stockage temporaire des fichiers importés |
-| storage/logs | Journaux de l'application |
-| tests/models | Tests des modèles |
+| app/controllers | Handles HTTP requests and coordinates application logic |
+| app/models | Handles SQLite database access and data retrieval |
+| app/views | Contains PHP/HTML user interfaces |
+| config | Contains application configuration and the internal SQLite database |
+| core | Handles initialization, routing, shared functions, and security |
+| includes | Contains shared interface components |
+| public | Application entry point and publicly accessible assets |
+| storage/databases | Stores imported SQLite databases |
 
-## 8. Organisation et stockage des bases de données
+## 8. Database Storage and Organization
 
-### 8.1. Répertoire principal
+### 8.1. Main Directory
 
-Toutes les bases de données gérées par l'application sont stockées dans :
+All databases managed by the application are stored in:
 
 `storage/databases/`
 
-Chaque base possède son propre répertoire, dont le nom correspond exactement au nom de la base de données.
+Each database has its own dedicated directory, whose name must match the database name exactly.
 
-### 8.2. Organisation des fichiers
+### 8.2. File Organization
 
-Chaque répertoire contient obligatoirement deux fichiers :
+Each directory must contain exactly two files:
 
-- `nom.db` : fichier de base de données SQLite utilisé pour la consultation.
-- `nom.sql` : script SQL correspondant à la base de données.
+- `name.db`: SQLite database file used for browsing.
+- `name.sql`: SQL script corresponding to the database.
 
-Le nom du répertoire, le nom du fichier SQLite et le nom du script SQL doivent être identiques. Seule l'extension change.
+The directory name, SQLite filename, and SQL script filename must be identical. Only the file extensions differ.
 
-### 8.3. Exemple d'organisation
+### 8.3. Directory Structure Example
 
 ```text
 storage/
@@ -246,7 +200,7 @@ storage/
         └── inventory.sql
 ```
 
-Autre exemple pour une base appelée `clients` :
+Another example for a database named `clients`:
 
 ```text
 storage/databases/clients/
@@ -254,46 +208,45 @@ storage/databases/clients/
 └── clients.sql
 ```
 
-### 8.4. Règles de stockage
+### 8.4. Storage Rules
 
-1. Chaque base possède son propre répertoire.
-2. Le répertoire porte le nom de la base.
-3. Le fichier SQLite porte le même nom que le répertoire, avec l'extension `.db`.
-4. Le script SQL porte le même nom que le répertoire, avec l'extension `.sql`.
-5. Chaque répertoire contient uniquement les fichiers associés à sa base.
-6. Les bases sont enregistrées dans la base interne `config/application.db`.
-7. Le fichier `.db` constitue la source de vérité pour la consultation.
-8. Le fichier `.sql` constitue le script exporté correspondant à la base.
+1. Each database must have its own directory.
+2. The directory name must match the database name.
+3. The SQLite file must have the same name as its directory, with the `.db` extension.
+4. The SQL script must have the same name as its directory, with the `.sql` extension.
+5. Each directory must contain only the files associated with its database.
+6. Databases must be registered in the internal database `config/application.db`.
+7. The `.db` file is the source of truth for database browsing.
+8. The `.sql` file contains the exported SQL script corresponding to the database.
 
-### 8.5. Base interne de l'application
+### 8.5. Internal Application Database
 
-La base `config/application.db` est réservée au fonctionnement interne de Database Manager.
+The `config/application.db` database is reserved exclusively for the internal operation of Database Manager.
 
-Elle contient les informations nécessaires à la gestion des bases enregistrées :
+It stores the information required to manage registered databases:
 
-- Identifiant de la base.
-- Nom de la base.
-- Nom du répertoire associé.
-- Date d'enregistrement.
+- Database ID.
+- Database name.
+- Associated directory name.
+- Registration date.
 
-Elle ne contient pas les données des bases externes.
+It does not contain any data from external databases.
 
-Le fichier `config/application.sql` contient le script SQL permettant de créer la structure de cette base interne.
+The `config/application.sql` file contains the SQL script required to create the structure of this internal database.
 
-### 8.6. Importation d'une base
+### 8.6. Database Import
 
-Lorsqu'une base SQLite est importée :
+When a SQLite database is imported:
 
-1. Le fichier est réceptionné dans `storage/uploads/temporary/`.
-2. Le fichier est validé pour vérifier qu'il s'agit bien d'une base SQLite exploitable.
-3. Le nom de la base est déterminé et validé.
-4. Un répertoire portant ce nom est créé dans `storage/databases/`.
-5. Le fichier SQLite est placé dans ce répertoire et renommé selon le nom du répertoire.
-6. Le script SQL correspondant est généré.
-7. Une référence à la base est enregistrée dans `config/application.db`.
-8. Les fichiers temporaires sont supprimés.
+1. The uploaded file is validated to ensure that it is a usable SQLite database.
+2. The database name is determined and validated.
+3. A directory with that name is created inside `storage/databases/`.
+4. The SQLite file is placed in this directory and renamed to match the directory name.
+5. The corresponding SQL script is generated.
+6. A reference to the database is registered in `config/application.db`.
+7. Temporary files are deleted.
 
-Exemple après importation :
+Example after importing:
 
 ```text
 storage/databases/
@@ -302,124 +255,104 @@ storage/databases/
     └── ecommerce.sql
 ```
 
-### 8.7. Suppression d'une base
+### 8.7. Database Deletion
 
-Lorsqu'une base est supprimée définitivement :
+When a database is permanently deleted:
 
-1. Une confirmation est demandée à l'utilisateur.
-2. Le répertoire associé est identifié et validé.
-3. Les fichiers de la base sont supprimés.
-4. Le répertoire de la base est supprimé.
-5. La référence correspondante est supprimée de `config/application.db`.
+1. The user must be asked for confirmation.
+2. The associated directory must be identified and validated.
+3. The database files must be deleted.
+4. The database directory must be removed.
+5. The corresponding reference must be deleted from `config/application.db`.
 
-La suppression doit être effectuée uniquement dans les répertoires autorisés.
+Deletion must only be performed within authorized directories.
 
-## 9. Sécurité
+## 9. Security
 
-L'application doit respecter les règles suivantes :
+The application must comply with the following security requirements:
 
-### 9.1. Accès aux bases SQLite
+### 9.1. SQLite Database Access
 
-- Ouvrir les bases externes en mode SQLite lecture seule.
-- Activer `PRAGMA query_only = ON`.
-- Ne jamais effectuer d'opérations de modification sur les bases explorées.
+- Open external databases in SQLite read-only mode.
+- Enable `PRAGMA query_only = ON`.
+- Never perform modification operations on browsed databases.
 
-### 9.2. Protection des fichiers
+### 9.2. File Protection
 
-- Vérifier et sécuriser les chemins des fichiers.
-- Empêcher les accès hors de `storage/databases/`.
-- Valider les fichiers SQLite importés.
-- Vérifier les noms des bases et des répertoires.
-- Empêcher l'écrasement accidentel d'une base existante.
-- Ne jamais exposer directement les dossiers internes depuis Apache.
+- Validate and secure file paths.
+- Prevent access outside `storage/databases/`.
+- Validate imported SQLite files.
+- Validate database names and directory names.
+- Prevent accidental overwriting of existing databases.
+- Never expose internal directories directly through Apache.
 
-### 9.3. Protection des requêtes
+### 9.3. Query Protection
 
-- Échapper les données affichées en HTML.
-- Utiliser des requêtes préparées lorsque nécessaire.
-- Valider les noms de tables et de colonnes avant de les utiliser dans les requêtes.
-- Protéger les formulaires d'importation et de suppression contre les attaques CSRF.
+- Escape all data displayed in HTML.
+- Use prepared statements whenever necessary.
+- Validate table and column names before using them in queries.
 
-### 9.4. Configuration serveur
+### 9.4. Server Configuration
 
-- Utiliser `public/` comme racine documentaire Apache.
-- Bloquer les accès HTTP directs aux dossiers `config/`, `core/` et `storage/`.
-- Exécuter l'application localement sur `127.0.0.1`.
+- Use `public/` as the Apache document root.
+- Block direct HTTP access to the `config/`, `core/`, and `storage/` directories.
+- Run the application locally on `127.0.0.1` / `localhost`.
 
-## 10. Ordre de développement
+## 10. Development Roadmap
 
-Le développement sera réalisé progressivement selon les étapes suivantes :
+Development will be carried out progressively according to the following steps:
 
-1. Initialisation du projet et configuration PHP.
-2. Mise en place de l'architecture MMVC.
-3. Configuration d'Apache2 et du point d'entrée.
-4. Création de la base interne SQLite.
-5. Développement de la gestion des bases enregistrées.
-6. Développement de l'importation des bases SQLite.
-7. Développement de la suppression des bases.
-8. Développement de la page d'accueil.
-9. Développement de l'explorateur de bases.
-10. Développement de la consultation des tables.
-11. Ajout des filtres, du tri et de la pagination.
-12. Intégration du design.
-13. Tests, sécurité et corrections.
-14. Documentation et finalisation.
+1. Project initialization and PHP configuration.
+2. Implementation of the MVC architecture.
+3. Apache2 configuration and entry point setup.
+4. Creation of the internal SQLite database.
+5. Development of database management features.
+6. Development of SQLite database import functionality.
+7. Development of database deletion functionality.
+8. Development of the home page.
+9. Development of the database explorer.
+10. Development of table data browsing.
+11. Documentation and finalization.
 
-## 11. Critères de validation
+## 11. Acceptance Criteria
 
-L'application sera considérée comme fonctionnelle lorsqu'elle permettra de :
+The application will be considered functional when it allows users to:
 
-- Importer une base SQLite.
-- Ajouter une base existante.
-- Créer un répertoire individuel pour chaque base.
-- Générer les deux fichiers `.db` et `.sql` avec le même nom que leur répertoire.
-- Enregistrer les références des bases dans la base interne.
-- Afficher le nombre de bases enregistrées.
-- Lister les bases disponibles.
-- Ouvrir une base depuis l'accueil.
-- Explorer ses tables et ses vues.
-- Consulter les données d'une table.
-- Filtrer les données selon une colonne.
-- Trier et paginer les résultats.
-- Supprimer une base avec confirmation.
-- Supprimer correctement le répertoire, ses fichiers et la référence associée.
-- Garantir qu'aucune donnée des bases explorées ne puisse être modifiée depuis l'application.
+- Import a SQLite database.
+- Add an existing database.
+- Create a dedicated directory for each database.
+- Generate both `.db` and `.sql` files using the same name as their directory.
+- Register database references in the internal database.
+- Display the total number of registered databases.
+- List available databases.
+- Open a database from the home page.
+- Explore its tables and views.
+- Browse the data contained in a table.
+- Delete a database after confirmation.
+- Correctly delete the database directory, its files, and its corresponding database reference.
+- Guarantee that no data from browsed databases can be modified through the application.
 
-## 12. Choses faites
+## 12. Completed Features
 
-1. home 
-2. about
-3. databases
-4. database
-5. table
-6. import (statique)
-7. delete
+1. Home
+2. About
+3. Databases
+4. Database
+5. Table
+6. Import
+7. Delete
+8. Import
 
-## 13. A faire
-
-1. import (dynamique)
 ---
 
+## 13. Setting Permissions
 
-## 12.Donner les permissions à www-data
-
-```bash 
-# Pour avoir les droits de lecture et d'écriture
+```bash
+# Grant read and write permissions
 sudo chmod -R a+rwx gestionnaire_bdd
 ```
 
-Cette commande ajoute explicitement des permissions à l'utilisateur www-data sur le dossier storage et l'ensemble de son contenu.
+- `sudo`: Executes the command with administrator privileges.
+- `-R`: Applies permissions recursively to all files and subdirectories.
 
-`sudo` : exécute la commande avec les privilèges administrateur.
-
-`setfacl` : permet de gérer les permissions ACL (Access Control Lists) sous Linux.
-
-`-R` : applique les permissions récursivement à tous les fichiers et sous-dossiers.
-
-`-m` : modifie les permissions existantes sans les remplacer.
-
-u:www-data:rwx : accorde à l'utilisateur www-data les droits de lecture (r), d'écriture (w) et d'exécution (x).
-
-storage : dossier sur lequel appliquer ces permissions.
-
-**Fin du cahier des charges.**
+**End of Specifications.**

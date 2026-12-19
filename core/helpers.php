@@ -1,16 +1,5 @@
 <?php
 
-/**
- * Escape a value for safe HTML output.
- *
- * @param string $value
- * @return string
- */
-function e(string $value): string
-{
-    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
 
 /**
  * Resolve and validate a view path.
@@ -62,23 +51,6 @@ function view(string $page, array $data = []): void
     require $viewPath;
 
     require INCLUDE_PATH . '/footer.php';
-}
-
-
-/**
- * Display a partial view.
- *
- * @param string $page
- * @param array $data
- * @return void
- */
-function partial(string $page, array $data = []): void
-{
-    $viewPath = resolveViewPath($page);
-
-    extract($data, EXTR_SKIP);
-
-    require $viewPath;
 }
 
 
